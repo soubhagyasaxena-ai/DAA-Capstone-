@@ -1,0 +1,60 @@
+==========================================================================
+ MINI-COURIER PLANNER  |  dataset: tiny
+==========================================================================
+ Hand-checkable example: 4 parcels, 3.0 kg van, 3 customers. Traced in docs/CAPSTONE_REPORT.md.
+ Van capacity: 3.0 kg | parcels waiting: 4 | customers: 3 | road segments: 6
+
+[1] PRIORITY QUEUE  (merge sort: deadline ascending, then priority descending)
+ Top 10 parcels:
+ #  Parcel  Deadline  Priority  Weight kg  Value  Customer
+ -  ------  --------  --------  ---------  -----  ---------------------
+ 1  P04     day 1     5         0.8        35     Customer 1 (Hill Rd)
+ 2  P03     day 5     3         1.6        9      Customer 3 (Mill Ln)
+ 3  P02     day 6     5         2.0        10     Customer 2 (Lake Ave)
+ 4  P01     day 6     3         1.0        6      Customer 1 (Hill Rd)
+
+[2] PACKING PLAN  (0/1 knapsack, dynamic programming)
+ Loaded 2 of 4 parcels | load 2.8 / 3.0 kg | total value 45
+ #  Parcel  Weight kg  Load kg  Priority  Deadline  Value  Customer
+ -  ------  ---------  -------  --------  --------  -----  ---------------------
+ 1  P04     0.8        0.8      5         day 1     35     Customer 1 (Hill Rd)
+ 2  P02     2.0        2.8      5         day 6     10     Customer 2 (Lake Ave)
+ Left for a later trip: 2 parcels (2.6 kg)
+ Chosen parcels: P04, P02
+ Greedy baseline (highest value per kg first): value 41, load 1.8 kg, 2 parcels
+ The DP is better than greedy by 4 value points.
+
+ DP table (only for small inputs):
+ dp[i][w] = best value using the first i parcels with w free units (1 unit = 0.1 kg)
+i / parcel                  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+0 / (none)                  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+1 / P04 (w=8, v=35)         0  0  0  0  0  0  0  0 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35
+2 / P03 (w=16, v=9)         0  0  0  0  0  0  0  0 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 44 44 44 44 44 44 44
+3 / P02 (w=20, v=10)        0  0  0  0  0  0  0  0 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 35 44 44 44 44 45 45 45
+4 / P01 (w=10, v=6)         0  0  0  0  0  0  0  0 35 35 35 35 35 35 35 35 35 35 41 41 41 41 41 41 44 44 44 44 45 45 45
+
+[3] DELIVERY ROUTE  (Dijkstra shortest paths + nearest-neighbour TSP)
+ Full path driven (node ids from the dataset, 0 = depot):
+ 0 -> 1 -> 2 -> 1 -> 0
+ Legs (shortest road path between consecutive stops):
+   Depot -> Customer 1 (Hill Rd): 2.00 km (direct)
+   Customer 1 (Hill Rd) -> Customer 2 (Lake Ave): 1.50 km (direct)
+   Customer 2 (Lake Ave) -> Depot: 3.50 km via Customer 1 (Hill Rd)
+ Route length: 7.00 km | customers visited: 2 | Dijkstra runs: 3
+
+[4] CORRECTNESS CHECKS
+   [PASS] Load fits in the van (2.8 kg of 3.0 kg)
+   [PASS] DP value equals the sum of chosen parcel values (value 45)
+   [PASS] Every chosen customer is visited exactly once (2 customers)
+   [PASS] Route starts and ends at the depot (5 nodes in the full path)
+   [PASS] Every step of the path follows a real road (4 road segments)
+   [PASS] Route length equals the sum of its road lengths (7.00 km)
+
+[5] RUNTIME OF MAJOR STEPS
+ Step                                           ms     Share
+ ---------------------------------------------  -----  ------
+ 1. Sort parcels (merge sort)                   0.048  14.8%
+ 2. Pick parcels (0/1 knapsack DP)              0.106  32.8%
+ 3. Build route (Dijkstra + nearest neighbour)  0.170  52.4%
+ Total                                          0.324  100.0%
+

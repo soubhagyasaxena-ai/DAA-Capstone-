@@ -1,0 +1,41 @@
+MINI-COURIER PLANNER - BENCHMARK SUMMARY
+============================================================
+
+Per-step runtime on the sample datasets (ms, best of 3):
+  tiny (4 parcels)
+    1. Sort parcels (merge sort)                         0.008
+    2. Pick parcels (0/1 knapsack DP)                    0.022
+    3. Build route (Dijkstra + nearest neighbour)        0.022
+    Total                                                0.052
+  small (15 parcels)
+    1. Sort parcels (merge sort)                         0.046
+    2. Pick parcels (0/1 knapsack DP)                    0.244
+    3. Build route (Dijkstra + nearest neighbour)        0.042
+    Total                                                0.332
+  medium (60 parcels)
+    1. Sort parcels (merge sort)                         0.139
+    2. Pick parcels (0/1 knapsack DP)                    2.143
+    3. Build route (Dijkstra + nearest neighbour)        0.464
+    Total                                                2.745
+  large (400 parcels)
+    1. Sort parcels (merge sort)                         1.392
+    2. Pick parcels (0/1 knapsack DP)                   24.396
+    3. Build route (Dijkstra + nearest neighbour)        3.614
+    Total                                               29.402
+
+Dijkstra runs used by nearest neighbour (one per stop, plus the return leg):
+    10 customers -> 11 Dijkstra runs
+    25 customers -> 26 Dijkstra runs
+    50 customers -> 51 Dijkstra runs
+   100 customers -> 101 Dijkstra runs
+   200 customers -> 201 Dijkstra runs
+   400 customers -> 401 Dijkstra runs
+
+Knapsack quality (30 random instances, 100 parcels, 30 kg van):
+  greedy was suboptimal in 17 of 30 instances
+  average greedy shortfall vs DP: 0.43%  (worst case 2.16%)
+
+Route quality (20 random instances, 7 customers, exact optimum by brute force):
+  nearest neighbour average length = 1.078 x optimum
+  worst instance = 1.287 x optimum  (best = 1.000 x optimum)
+  Nearest neighbour is a heuristic: it is fast but not guaranteed optimal.

@@ -1,0 +1,55 @@
+experiment,method,size,seconds
+sorting,merge sort,1000,0.004559
+sorting,quick sort,1000,0.002424
+sorting,built-in sorted,1000,0.000429
+sorting,merge sort,5000,0.01886
+sorting,quick sort,5000,0.007911
+sorting,built-in sorted,5000,0.001445
+sorting,merge sort,10000,0.04211
+sorting,quick sort,10000,0.017667
+sorting,built-in sorted,10000,0.004066
+sorting,merge sort,25000,0.142492
+sorting,quick sort,25000,0.075698
+sorting,built-in sorted,25000,0.021391
+sorting,merge sort,50000,0.274449
+sorting,quick sort,50000,0.096842
+sorting,built-in sorted,50000,0.0196
+sorting,merge sort,100000,0.603641
+sorting,quick sort,100000,0.188475
+sorting,built-in sorted,100000,0.049373
+knapsack_n,DP,100,0.006728
+knapsack_n,greedy,100,0.000108
+knapsack_n,DP,200,0.012024
+knapsack_n,greedy,200,0.000114
+knapsack_n,DP,400,0.020535
+knapsack_n,greedy,400,0.000207
+knapsack_n,DP,800,0.036198
+knapsack_n,greedy,800,0.000319
+knapsack_n,DP,1600,0.080437
+knapsack_n,greedy,1600,0.000715
+knapsack_n,DP,3200,0.211962
+knapsack_n,greedy,3200,0.002118
+knapsack_w,DP,100,0.005774
+knapsack_w,DP,500,0.034022
+knapsack_w,DP,1000,0.053489
+knapsack_w,DP,2000,0.113206
+knapsack_w,DP,4000,0.231109
+knapsack_w,DP,8000,0.515288
+routing,Dijkstra + nearest neighbour,10,0.000103
+routing,Dijkstra + nearest neighbour,25,0.000577
+routing,Dijkstra + nearest neighbour,50,0.002188
+routing,Dijkstra + nearest neighbour,100,0.00971
+routing,Dijkstra + nearest neighbour,200,0.04333
+routing,Dijkstra + nearest neighbour,400,0.169856
+pipeline,1. Sort parcels (merge sort),tiny (4 parcels),8e-06
+pipeline,2. Pick parcels (0/1 knapsack DP),tiny (4 parcels),2.2e-05
+pipeline,3. Build route (Dijkstra + nearest neighbour),tiny (4 parcels),2.2e-05
+pipeline,1. Sort parcels (merge sort),small (15 parcels),4.6e-05
+pipeline,2. Pick parcels (0/1 knapsack DP),small (15 parcels),0.000244
+pipeline,3. Build route (Dijkstra + nearest neighbour),small (15 parcels),4.2e-05
+pipeline,1. Sort parcels (merge sort),medium (60 parcels),0.000139
+pipeline,2. Pick parcels (0/1 knapsack DP),medium (60 parcels),0.002143
+pipeline,3. Build route (Dijkstra + nearest neighbour),medium (60 parcels),0.000464
+pipeline,1. Sort parcels (merge sort),large (400 parcels),0.001392
+pipeline,2. Pick parcels (0/1 knapsack DP),large (400 parcels),0.024396
+pipeline,3. Build route (Dijkstra + nearest neighbour),large (400 parcels),0.003614

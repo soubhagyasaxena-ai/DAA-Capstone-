@@ -1,0 +1,2 @@
+# Optional: only needed for the runtime chart in benchmark.py
+matplotlib>=3.5

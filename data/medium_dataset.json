@@ -1,0 +1,913 @@
+{
+  "name": "medium",
+  "description": "Generated: 25 customers, 60 parcels, seed 22",
+  "vehicle_capacity_kg": 40.0,
+  "depot": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "name": "Depot",
+      "x": 10.0,
+      "y": 10.0
+    },
+    {
+      "id": 1,
+      "name": "Customer 1",
+      "x": 19.16,
+      "y": 2.81
+    },
+    {
+      "id": 2,
+      "name": "Customer 2",
+      "x": 0.47,
+      "y": 19.97
+    },
+    {
+      "id": 3,
+      "name": "Customer 3",
+      "x": 3.69,
+      "y": 2.41
+    },
+    {
+      "id": 4,
+      "name": "Customer 4",
+      "x": 13.03,
+      "y": 6.91
+    },
+    {
+      "id": 5,
+      "name": "Customer 5",
+      "x": 17.79,
+      "y": 4.63
+    },
+    {
+      "id": 6,
+      "name": "Customer 6",
+      "x": 19.19,
+      "y": 6.39
+    },
+    {
+      "id": 7,
+      "name": "Customer 7",
+      "x": 12.02,
+      "y": 18.64
+    },
+    {
+      "id": 8,
+      "name": "Customer 8",
+      "x": 13.71,
+      "y": 18.48
+    },
+    {
+      "id": 9,
+      "name": "Customer 9",
+      "x": 14.16,
+      "y": 0.97
+    },
+    {
+      "id": 10,
+      "name": "Customer 10",
+      "x": 17.63,
+      "y": 11.79
+    },
+    {
+      "id": 11,
+      "name": "Customer 11",
+      "x": 6.21,
+      "y": 3.8
+    },
+    {
+      "id": 12,
+      "name": "Customer 12",
+      "x": 17.0,
+      "y": 11.66
+    },
+    {
+      "id": 13,
+      "name": "Customer 13",
+      "x": 18.76,
+      "y": 15.48
+    },
+    {
+      "id": 14,
+      "name": "Customer 14",
+      "x": 19.22,
+      "y": 11.33
+    },
+    {
+      "id": 15,
+      "name": "Customer 15",
+      "x": 13.97,
+      "y": 12.25
+    },
+    {
+      "id": 16,
+      "name": "Customer 16",
+      "x": 5.17,
+      "y": 19.13
+    },
+    {
+      "id": 17,
+      "name": "Customer 17",
+      "x": 6.25,
+      "y": 15.62
+    },
+    {
+      "id": 18,
+      "name": "Customer 18",
+      "x": 19.09,
+      "y": 13.02
+    },
+    {
+      "id": 19,
+      "name": "Customer 19",
+      "x": 2.84,
+      "y": 16.5
+    },
+    {
+      "id": 20,
+      "name": "Customer 20",
+      "x": 13.35,
+      "y": 3.7
+    },
+    {
+      "id": 21,
+      "name": "Customer 21",
+      "x": 0.98,
+      "y": 10.64
+    },
+    {
+      "id": 22,
+      "name": "Customer 22",
+      "x": 0.65,
+      "y": 18.5
+    },
+    {
+      "id": 23,
+      "name": "Customer 23",
+      "x": 10.13,
+      "y": 10.35
+    },
+    {
+      "id": 24,
+      "name": "Customer 24",
+      "x": 8.19,
+      "y": 13.22
+    },
+    {
+      "id": 25,
+      "name": "Customer 25",
+      "x": 18.33,
+      "y": 6.15
+    }
+  ],
+  "edges": [
+    {
+      "u": 0,
+      "v": 3,
+      "km": 11.84
+    },
+    {
+      "u": 0,
+      "v": 4,
+      "km": 5.19
+    },
+    {
+      "u": 0,
+      "v": 11,
+      "km": 8.72
+    },
+    {
+      "u": 0,
+      "v": 15,
+      "km": 5.48
+    },
+    {
+      "u": 0,
+      "v": 23,
+      "km": 0.45
+    },
+    {
+      "u": 0,
+      "v": 24,
+      "km": 4.43
+    },
+    {
+      "u": 1,
+      "v": 5,
+      "km": 2.73
+    },
+    {
+      "u": 1,
+      "v": 6,
+      "km": 4.3
+    },
+    {
+      "u": 1,
+      "v": 9,
+      "km": 6.39
+    },
+    {
+      "u": 1,
+      "v": 25,
+      "km": 4.13
+    },
+    {
+      "u": 2,
+      "v": 16,
+      "km": 5.73
+    },
+    {
+      "u": 2,
+      "v": 17,
+      "km": 8.68
+    },
+    {
+      "u": 2,
+      "v": 19,
+      "km": 5.04
+    },
+    {
+      "u": 2,
+      "v": 22,
+      "km": 1.78
+    },
+    {
+      "u": 3,
+      "v": 11,
+      "km": 3.45
+    },
+    {
+      "u": 3,
+      "v": 20,
+      "km": 11.69
+    },
+    {
+      "u": 3,
+      "v": 21,
+      "km": 10.4
+    },
+    {
+      "u": 4,
+      "v": 5,
+      "km": 6.33
+    },
+    {
+      "u": 4,
+      "v": 9,
+      "km": 7.26
+    },
+    {
+      "u": 4,
+      "v": 11,
+      "km": 8.99
+    },
+    {
+      "u": 4,
+      "v": 20,
+      "km": 3.87
+    },
+    {
+      "u": 4,
+      "v": 23,
+      "km": 5.4
+    },
+    {
+      "u": 5,
+      "v": 6,
+      "km": 2.7
+    },
+    {
+      "u": 5,
+      "v": 9,
+      "km": 6.19
+    },
+    {
+      "u": 5,
+      "v": 20,
+      "km": 5.44
+    },
+    {
+      "u": 5,
+      "v": 25,
+      "km": 1.94
+    },
+    {
+      "u": 6,
+      "v": 14,
+      "km": 5.93
+    },
+    {
+      "u": 6,
+      "v": 25,
+      "km": 1.07
+    },
+    {
+      "u": 7,
+      "v": 8,
+      "km": 2.04
+    },
+    {
+      "u": 7,
+      "v": 15,
+      "km": 8.02
+    },
+    {
+      "u": 7,
+      "v": 17,
+      "km": 7.82
+    },
+    {
+      "u": 7,
+      "v": 24,
+      "km": 7.96
+    },
+    {
+      "u": 8,
+      "v": 12,
+      "km": 9.09
+    },
+    {
+      "u": 8,
+      "v": 13,
+      "km": 7.05
+    },
+    {
+      "u": 8,
+      "v": 15,
+      "km": 7.48
+    },
+    {
+      "u": 9,
+      "v": 20,
+      "km": 3.42
+    },
+    {
+      "u": 10,
+      "v": 12,
+      "km": 0.77
+    },
+    {
+      "u": 10,
+      "v": 13,
+      "km": 4.63
+    },
+    {
+      "u": 10,
+      "v": 14,
+      "km": 1.99
+    },
+    {
+      "u": 10,
+      "v": 15,
+      "km": 4.43
+    },
+    {
+      "u": 10,
+      "v": 18,
+      "km": 2.29
+    },
+    {
+      "u": 11,
+      "v": 20,
+      "km": 8.57
+    },
+    {
+      "u": 12,
+      "v": 13,
+      "km": 5.05
+    },
+    {
+      "u": 12,
+      "v": 14,
+      "km": 2.69
+    },
+    {
+      "u": 12,
+      "v": 15,
+      "km": 3.7
+    },
+    {
+      "u": 12,
+      "v": 18,
+      "km": 2.99
+    },
+    {
+      "u": 13,
+      "v": 14,
+      "km": 5.01
+    },
+    {
+      "u": 13,
+      "v": 18,
+      "km": 2.98
+    },
+    {
+      "u": 14,
+      "v": 18,
+      "km": 2.03
+    },
+    {
+      "u": 14,
+      "v": 25,
+      "km": 6.31
+    },
+    {
+      "u": 15,
+      "v": 23,
+      "km": 5.14
+    },
+    {
+      "u": 15,
+      "v": 24,
+      "km": 7.03
+    },
+    {
+      "u": 16,
+      "v": 17,
+      "km": 4.41
+    },
+    {
+      "u": 16,
+      "v": 19,
+      "km": 4.22
+    },
+    {
+      "u": 16,
+      "v": 22,
+      "km": 5.48
+    },
+    {
+      "u": 17,
+      "v": 19,
+      "km": 4.23
+    },
+    {
+      "u": 17,
+      "v": 21,
+      "km": 8.7
+    },
+    {
+      "u": 17,
+      "v": 22,
+      "km": 7.56
+    },
+    {
+      "u": 17,
+      "v": 24,
+      "km": 3.7
+    },
+    {
+      "u": 19,
+      "v": 21,
+      "km": 7.38
+    },
+    {
+      "u": 19,
+      "v": 22,
+      "km": 3.56
+    },
+    {
+      "u": 20,
+      "v": 25,
+      "km": 6.66
+    },
+    {
+      "u": 21,
+      "v": 22,
+      "km": 9.44
+    },
+    {
+      "u": 21,
+      "v": 24,
+      "km": 9.19
+    },
+    {
+      "u": 23,
+      "v": 24,
+      "km": 4.16
+    }
+  ],
+  "parcels": [
+    {
+      "id": "P0001",
+      "weight_kg": 4.8,
+      "priority": 3,
+      "deadline_day": 3,
+      "destination": 19
+    },
+    {
+      "id": "P0002",
+      "weight_kg": 7.3,
+      "priority": 3,
+      "deadline_day": 4,
+      "destination": 25
+    },
+    {
+      "id": "P0003",
+      "weight_kg": 8.2,
+      "priority": 3,
+      "deadline_day": 1,
+      "destination": 3
+    },
+    {
+      "id": "P0004",
+      "weight_kg": 12.0,
+      "priority": 2,
+      "deadline_day": 4,
+      "destination": 25
+    },
+    {
+      "id": "P0005",
+      "weight_kg": 5.1,
+      "priority": 5,
+      "deadline_day": 2,
+      "destination": 17
+    },
+    {
+      "id": "P0006",
+      "weight_kg": 3.2,
+      "priority": 1,
+      "deadline_day": 4,
+      "destination": 7
+    },
+    {
+      "id": "P0007",
+      "weight_kg": 2.5,
+      "priority": 3,
+      "deadline_day": 3,
+      "destination": 6
+    },
+    {
+      "id": "P0008",
+      "weight_kg": 4.3,
+      "priority": 2,
+      "deadline_day": 2,
+      "destination": 15
+    },
+    {
+      "id": "P0009",
+      "weight_kg": 0.9,
+      "priority": 3,
+      "deadline_day": 7,
+      "destination": 25
+    },
+    {
+      "id": "P0010",
+      "weight_kg": 7.9,
+      "priority": 1,
+      "deadline_day": 6,
+      "destination": 4
+    },
+    {
+      "id": "P0011",
+      "weight_kg": 1.1,
+      "priority": 2,
+      "deadline_day": 7,
+      "destination": 5
+    },
+    {
+      "id": "P0012",
+      "weight_kg": 11.1,
+      "priority": 2,
+      "deadline_day": 7,
+      "destination": 4
+    },
+    {
+      "id": "P0013",
+      "weight_kg": 6.2,
+      "priority": 3,
+      "deadline_day": 5,
+      "destination": 10
+    },
+    {
+      "id": "P0014",
+      "weight_kg": 11.9,
+      "priority": 4,
+      "deadline_day": 4,
+      "destination": 16
+    },
+    {
+      "id": "P0015",
+      "weight_kg": 8.9,
+      "priority": 3,
+      "deadline_day": 3,
+      "destination": 4
+    },
+    {
+      "id": "P0016",
+      "weight_kg": 9.9,
+      "priority": 3,
+      "deadline_day": 1,
+      "destination": 1
+    },
+    {
+      "id": "P0017",
+      "weight_kg": 2.6,
+      "priority": 2,
+      "deadline_day": 1,
+      "destination": 11
+    },
+    {
+      "id": "P0018",
+      "weight_kg": 1.6,
+      "priority": 3,
+      "deadline_day": 5,
+      "destination": 14
+    },
+    {
+      "id": "P0019",
+      "weight_kg": 8.5,
+      "priority": 1,
+      "deadline_day": 1,
+      "destination": 7
+    },
+    {
+      "id": "P0020",
+      "weight_kg": 4.6,
+      "priority": 1,
+      "deadline_day": 2,
+      "destination": 18
+    },
+    {
+      "id": "P0021",
+      "weight_kg": 3.4,
+      "priority": 4,
+      "deadline_day": 2,
+      "destination": 1
+    },
+    {
+      "id": "P0022",
+      "weight_kg": 3.7,
+      "priority": 1,
+      "deadline_day": 4,
+      "destination": 20
+    },
+    {
+      "id": "P0023",
+      "weight_kg": 2.9,
+      "priority": 2,
+      "deadline_day": 6,
+      "destination": 17
+    },
+    {
+      "id": "P0024",
+      "weight_kg": 10.1,
+      "priority": 1,
+      "deadline_day": 4,
+      "destination": 20
+    },
+    {
+      "id": "P0025",
+      "weight_kg": 0.9,
+      "priority": 1,
+      "deadline_day": 4,
+      "destination": 21
+    },
+    {
+      "id": "P0026",
+      "weight_kg": 4.9,
+      "priority": 4,
+      "deadline_day": 6,
+      "destination": 14
+    },
+    {
+      "id": "P0027",
+      "weight_kg": 5.8,
+      "priority": 1,
+      "deadline_day": 2,
+      "destination": 4
+    },
+    {
+      "id": "P0028",
+      "weight_kg": 3.6,
+      "priority": 1,
+      "deadline_day": 6,
+      "destination": 19
+    },
+    {
+      "id": "P0029",
+      "weight_kg": 2.3,
+      "priority": 5,
+      "deadline_day": 6,
+      "destination": 11
+    },
+    {
+      "id": "P0030",
+      "weight_kg": 1.2,
+      "priority": 2,
+      "deadline_day": 5,
+      "destination": 9
+    },
+    {
+      "id": "P0031",
+      "weight_kg": 1.0,
+      "priority": 2,
+      "deadline_day": 1,
+      "destination": 9
+    },
+    {
+      "id": "P0032",
+      "weight_kg": 9.3,
+      "priority": 1,
+      "deadline_day": 6,
+      "destination": 15
+    },
+    {
+      "id": "P0033",
+      "weight_kg": 10.2,
+      "priority": 1,
+      "deadline_day": 5,
+      "destination": 14
+    },
+    {
+      "id": "P0034",
+      "weight_kg": 2.1,
+      "priority": 2,
+      "deadline_day": 7,
+      "destination": 23
+    },
+    {
+      "id": "P0035",
+      "weight_kg": 0.6,
+      "priority": 2,
+      "deadline_day": 6,
+      "destination": 4
+    },
+    {
+      "id": "P0036",
+      "weight_kg": 2.5,
+      "priority": 4,
+      "deadline_day": 5,
+      "destination": 18
+    },
+    {
+      "id": "P0037",
+      "weight_kg": 7.9,
+      "priority": 2,
+      "deadline_day": 7,
+      "destination": 17
+    },
+    {
+      "id": "P0038",
+      "weight_kg": 3.5,
+      "priority": 2,
+      "deadline_day": 5,
+      "destination": 6
+    },
+    {
+      "id": "P0039",
+      "weight_kg": 4.5,
+      "priority": 4,
+      "deadline_day": 4,
+      "destination": 23
+    },
+    {
+      "id": "P0040",
+      "weight_kg": 6.2,
+      "priority": 1,
+      "deadline_day": 5,
+      "destination": 7
+    },
+    {
+      "id": "P0041",
+      "weight_kg": 6.2,
+      "priority": 2,
+      "deadline_day": 7,
+      "destination": 3
+    },
+    {
+      "id": "P0042",
+      "weight_kg": 4.9,
+      "priority": 3,
+      "deadline_day": 2,
+      "destination": 23
+    },
+    {
+      "id": "P0043",
+      "weight_kg": 2.4,
+      "priority": 1,
+      "deadline_day": 4,
+      "destination": 11
+    },
+    {
+      "id": "P0044",
+      "weight_kg": 3.2,
+      "priority": 3,
+      "deadline_day": 7,
+      "destination": 5
+    },
+    {
+      "id": "P0045",
+      "weight_kg": 2.8,
+      "priority": 2,
+      "deadline_day": 5,
+      "destination": 1
+    },
+    {
+      "id": "P0046",
+      "weight_kg": 6.6,
+      "priority": 4,
+      "deadline_day": 1,
+      "destination": 4
+    },
+    {
+      "id": "P0047",
+      "weight_kg": 11.4,
+      "priority": 3,
+      "deadline_day": 7,
+      "destination": 21
+    },
+    {
+      "id": "P0048",
+      "weight_kg": 10.0,
+      "priority": 1,
+      "deadline_day": 1,
+      "destination": 6
+    },
+    {
+      "id": "P0049",
+      "weight_kg": 3.5,
+      "priority": 2,
+      "deadline_day": 3,
+      "destination": 14
+    },
+    {
+      "id": "P0050",
+      "weight_kg": 7.1,
+      "priority": 3,
+      "deadline_day": 5,
+      "destination": 11
+    },
+    {
+      "id": "P0051",
+      "weight_kg": 4.2,
+      "priority": 3,
+      "deadline_day": 7,
+      "destination": 24
+    },
+    {
+      "id": "P0052",
+      "weight_kg": 1.1,
+      "priority": 1,
+      "deadline_day": 5,
+      "destination": 21
+    },
+    {
+      "id": "P0053",
+      "weight_kg": 11.5,
+      "priority": 3,
+      "deadline_day": 1,
+      "destination": 8
+    },
+    {
+      "id": "P0054",
+      "weight_kg": 3.3,
+      "priority": 1,
+      "deadline_day": 3,
+      "destination": 10
+    },
+    {
+      "id": "P0055",
+      "weight_kg": 10.7,
+      "priority": 5,
+      "deadline_day": 1,
+      "destination": 4
+    },
+    {
+      "id": "P0056",
+      "weight_kg": 10.9,
+      "priority": 4,
+      "deadline_day": 2,
+      "destination": 6
+    },
+    {
+      "id": "P0057",
+      "weight_kg": 6.0,
+      "priority": 2,
+      "deadline_day": 3,
+      "destination": 5
+    },
+    {
+      "id": "P0058",
+      "weight_kg": 9.9,
+      "priority": 2,
+      "deadline_day": 5,
+      "destination": 8
+    },
+    {
+      "id": "P0059",
+      "weight_kg": 10.6,
+      "priority": 5,
+      "deadline_day": 3,
+      "destination": 2
+    },
+    {
+      "id": "P0060",
+      "weight_kg": 5.8,
+      "priority": 2,
+      "deadline_day": 5,
+      "destination": 7
+    }
+  ]
+}

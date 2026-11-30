@@ -1,0 +1,78 @@
+==========================================================================
+ MINI-COURIER PLANNER  |  dataset: medium
+==========================================================================
+ Generated: 25 customers, 60 parcels, seed 22
+ Van capacity: 40.0 kg | parcels waiting: 60 | customers: 25 | road segments: 65
+
+[1] PRIORITY QUEUE  (merge sort: deadline ascending, then priority descending)
+ Top 10 parcels:
+ #   Parcel  Deadline  Priority  Weight kg  Value  Customer
+ --  ------  --------  --------  ---------  -----  -----------
+ 1   P0055   day 1     5         10.7       35     Customer 4
+ 2   P0046   day 1     4         6.6        28     Customer 4
+ 3   P0003   day 1     3         8.2        21     Customer 3
+ 4   P0016   day 1     3         9.9        21     Customer 1
+ 5   P0053   day 1     3         11.5       21     Customer 8
+ 6   P0017   day 1     2         2.6        14     Customer 11
+ 7   P0031   day 1     2         1.0        14     Customer 9
+ 8   P0019   day 1     1         8.5        7      Customer 7
+ 9   P0048   day 1     1         10.0       7      Customer 6
+ 10  P0005   day 2     5         5.1        30     Customer 17
+
+[2] PACKING PLAN  (0/1 knapsack, dynamic programming)
+ Loaded 14 of 60 parcels | load 39.7 / 40.0 kg | total value 204
+ #   Parcel  Weight kg  Load kg  Priority  Deadline  Value  Customer
+ --  ------  ---------  -------  --------  --------  -----  -----------
+ 1   P0046   6.6        6.6      4         day 1     28     Customer 4
+ 2   P0017   2.6        9.2      2         day 1     14     Customer 11
+ 3   P0031   1.0        10.2     2         day 1     14     Customer 9
+ 4   P0005   5.1        15.3     5         day 2     30     Customer 17
+ 5   P0021   3.4        18.7     4         day 2     24     Customer 1
+ 6   P0042   4.9        23.6     3         day 2     18     Customer 23
+ 7   P0007   2.5        26.1     3         day 3     15     Customer 6
+ 8   P0039   4.5        30.6     4         day 4     16     Customer 23
+ 9   P0025   0.9        31.5     1         day 4     4      Customer 21
+ 10  P0036   2.5        34.0     4         day 5     12     Customer 18
+ 11  P0018   1.6        35.6     3         day 5     9      Customer 14
+ 12  P0030   1.2        36.8     2         day 5     6      Customer 9
+ 13  P0029   2.3        39.1     5         day 6     10     Customer 11
+ 14  P0035   0.6        39.7     2         day 6     4      Customer 4
+ Left for a later trip: 46 parcels (301.6 kg)
+ Chosen parcels: P0046, P0017, P0031, P0005, P0021, P0042, P0007, P0039, P0025, P0036, P0018, P0030, P0029, P0035
+ WARNING: 6 parcel(s) due TODAY (day 1) did not fit and need another van:
+   P0055 (10.7 kg, Customer 4), P0003 (8.2 kg, Customer 3), P0016 (9.9 kg, Customer 1), P0053 (11.5 kg, Customer 8), P0019 (8.5 kg, Customer 7), P0048 (10.0 kg, Customer 6)
+
+[3] DELIVERY ROUTE  (Dijkstra shortest paths + nearest-neighbour TSP)
+ Full path driven (node ids from the dataset, 0 = depot):
+ 0 -> 23 -> 4 -> 9 -> 1 -> 6 -> 14 -> 18 -> 12 -> 15 -> 24 -> 17 -> 21
+   -> 3 -> 11 -> 0
+ Legs (shortest road path between consecutive stops):
+   Depot -> Customer 23: 0.45 km (direct)
+   Customer 23 -> Customer 4: 5.40 km (direct)
+   Customer 4 -> Customer 9: 7.26 km (direct)
+   Customer 9 -> Customer 1: 6.39 km (direct)
+   Customer 1 -> Customer 6: 4.30 km (direct)
+   Customer 6 -> Customer 14: 5.93 km (direct)
+   Customer 14 -> Customer 18: 2.03 km (direct)
+   Customer 18 -> Customer 17: 17.42 km via Customer 12, Customer 15, Customer 24
+   Customer 17 -> Customer 21: 8.70 km (direct)
+   Customer 21 -> Customer 11: 13.85 km via Customer 3
+   Customer 11 -> Depot: 8.72 km (direct)
+ Route length: 80.45 km | customers visited: 10 | Dijkstra runs: 11
+
+[4] CORRECTNESS CHECKS
+   [PASS] Load fits in the van (39.7 kg of 40.0 kg)
+   [PASS] DP value equals the sum of chosen parcel values (value 204)
+   [PASS] Every chosen customer is visited exactly once (10 customers)
+   [PASS] Route starts and ends at the depot (16 nodes in the full path)
+   [PASS] Every step of the path follows a real road (15 road segments)
+   [PASS] Route length equals the sum of its road lengths (80.45 km)
+
+[5] RUNTIME OF MAJOR STEPS
+ Step                                           ms     Share
+ ---------------------------------------------  -----  ------
+ 1. Sort parcels (merge sort)                   0.080  6.5%
+ 2. Pick parcels (0/1 knapsack DP)              1.003  82.1%
+ 3. Build route (Dijkstra + nearest neighbour)  0.139  11.4%
+ Total                                          1.222  100.0%
+

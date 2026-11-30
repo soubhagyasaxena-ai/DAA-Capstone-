@@ -1,0 +1,62 @@
+==========================================================================
+ MINI-COURIER PLANNER  |  dataset: small
+==========================================================================
+ Generated: 8 customers, 15 parcels, seed 11
+ Van capacity: 15.0 kg | parcels waiting: 15 | customers: 8 | road segments: 25
+
+[1] PRIORITY QUEUE  (merge sort: deadline ascending, then priority descending)
+ Top 10 parcels:
+ #   Parcel  Deadline  Priority  Weight kg  Value  Customer
+ --  ------  --------  --------  ---------  -----  ----------
+ 1   P0002   day 1     4         7.7        28     Customer 1
+ 2   P0009   day 1     3         0.8        21     Customer 7
+ 3   P0010   day 1     2         1.7        14     Customer 1
+ 4   P0014   day 1     2         4.4        14     Customer 7
+ 5   P0008   day 2     2         8.6        12     Customer 5
+ 6   P0011   day 2     1         10.2       6      Customer 1
+ 7   P0015   day 2     1         9.2        6      Customer 2
+ 8   P0006   day 3     2         8.1        10     Customer 7
+ 9   P0012   day 4     5         5.9        20     Customer 7
+ 10  P0005   day 4     3         6.5        12     Customer 1
+
+[2] PACKING PLAN  (0/1 knapsack, dynamic programming)
+ Loaded 6 of 15 parcels | load 15.0 / 15.0 kg | total value 84
+ #  Parcel  Weight kg  Load kg  Priority  Deadline  Value  Customer
+ -  ------  ---------  -------  --------  --------  -----  ----------
+ 1  P0009   0.8        0.8      3         day 1     21     Customer 7
+ 2  P0010   1.7        2.5      2         day 1     14     Customer 1
+ 3  P0014   4.4        6.9      2         day 1     14     Customer 7
+ 4  P0012   5.9        12.8     5         day 4     20     Customer 7
+ 5  P0003   0.9        13.7     4         day 5     12     Customer 1
+ 6  P0013   1.3        15.0     3         day 7     3      Customer 5
+ Left for a later trip: 9 parcels (83.5 kg)
+ Chosen parcels: P0009, P0010, P0014, P0012, P0003, P0013
+ WARNING: 1 parcel(s) due TODAY (day 1) did not fit and need another van:
+   P0002 (7.7 kg, Customer 1)
+
+[3] DELIVERY ROUTE  (Dijkstra shortest paths + nearest-neighbour TSP)
+ Full path driven (node ids from the dataset, 0 = depot):
+ 0 -> 1 -> 5 -> 3 -> 7 -> 1 -> 0
+ Legs (shortest road path between consecutive stops):
+   Depot -> Customer 1: 1.84 km (direct)
+   Customer 1 -> Customer 5: 7.03 km (direct)
+   Customer 5 -> Customer 7: 17.09 km via Customer 3
+   Customer 7 -> Depot: 12.39 km via Customer 1
+ Route length: 38.35 km | customers visited: 3 | Dijkstra runs: 4
+
+[4] CORRECTNESS CHECKS
+   [PASS] Load fits in the van (15.0 kg of 15.0 kg)
+   [PASS] DP value equals the sum of chosen parcel values (value 84)
+   [PASS] Every chosen customer is visited exactly once (3 customers)
+   [PASS] Route starts and ends at the depot (7 nodes in the full path)
+   [PASS] Every step of the path follows a real road (6 road segments)
+   [PASS] Route length equals the sum of its road lengths (38.35 km)
+
+[5] RUNTIME OF MAJOR STEPS
+ Step                                           ms     Share
+ ---------------------------------------------  -----  ------
+ 1. Sort parcels (merge sort)                   0.022  16.6%
+ 2. Pick parcels (0/1 knapsack DP)              0.073  54.3%
+ 3. Build route (Dijkstra + nearest neighbour)  0.039  29.0%
+ Total                                          0.134  100.0%
+
